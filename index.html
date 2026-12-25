@@ -509,15 +509,35 @@
 
       <!-- Body: Menu Manager Tab -->
       <div id="ownerTabMenu" class="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-2 bg-cream-50/70 p-4 rounded-2xl border border-cream-200 h-fit">
+          <h4 id="ownerFormTitle" class="font-bold text-espresso-900 text-sm mb-3">Add New Snack</h4>
+          <form id="snackForm" onsubmit="saveSnack(event)" class="space-y-3 text-sm">
+            <input type="hidden" id="snackId" />
+
+            <div>
+              <label class="block text-xs font-semibold text-espresso-800 mb-1">Snack Name *</label>
+              <input type="text" id="snackName" required placeholder="e.g., Masala Mathri" class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-espresso-800 mb-1">Category *</label>
+              <select id="snackCategory" required class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none bg-white">
+                <option value="Namkeen">Namkeen</option>
+                <option value="Sweets">Sweets</option>
+                <option value="Roasted">Roasted</option>
+                <option value="Festive Special">Festive Special</option>
+              </select>
+            </div>
+
             <div>
               <label class="block text-xs font-semibold text-espresso-800 mb-1">Description *</label>
-              <textarea id="snackDesc" rows="2" required placeholder="Short tasty description..." class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none resize-none"></textarea>
+              <textarea id="snackDesc" rows="2" required placeholder="Short tasty description..." class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none resize-none bg-white"></textarea>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="block text-xs font-semibold text-espresso-800 mb-1">Emoji Badge</label>
-                <input type="text" id="snackEmoji" placeholder="🍘" maxlength="4" class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none" />
+                <input type="text" id="snackEmoji" placeholder="🍘" maxlength="4" class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none bg-white" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-espresso-800 mb-1">Color Theme</label>
@@ -533,12 +553,12 @@
 
             <div>
               <label class="block text-xs font-semibold text-espresso-800 mb-1">Optional Image URL</label>
-              <input type="url" id="snackImageUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none" />
+              <input type="url" id="snackImageUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none bg-white" />
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-espresso-800 mb-1">Pack Sizes &amp; Prices *</label>
-              <input type="text" id="snackPacks" required placeholder="250g: 120, 500g: 230, 1kg: 440" class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none" />
+              <input type="text" id="snackPacks" required placeholder="250g: 120, 500g: 230, 1kg: 440" class="w-full px-3 py-2 rounded-xl border border-cream-200 focus:border-saffron-500 outline-none bg-white" />
               <p class="text-[11px] text-espresso-800/60 mt-1">Format: <code>250g: 120, 500g: 230</code></p>
             </div>
 
