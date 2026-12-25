@@ -189,7 +189,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
 
     async function saveCustomerRecord({ name, phone, address, deliveryType, paymentMethod, lastOrderItems, lastOrderTotal }) {
       const cleanId = normalizePhone(phone);
-      if (!cleanId) return;
+      if (!cleanId) return false;
 
       const nowIso = new Date().toISOString();
 
@@ -230,8 +230,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
           updateCrmSummaryBadges();
           renderCustomersList();
         }
+        return true;
       } catch (err) {
         console.error("Failed to save customer record:", err);
+        return false;
       }
     }
 
@@ -604,9 +606,15 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
       const paymentMethod = document.querySelector('input[name="paymentOption"]:checked')?.value || "Cash on Delivery (COD)";
       const { subtotal } = getCartTotals();
       const lastOrderItems = cart.map(item => `${item.name} (${item.weight}) x${item.qty}`).join(", ");
+      const whatsappUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(currentOrderText)}`;
 
-      // Save or update customer in CRM database
-      await saveCustomerRecord({
+      const whatsappWindow = window.open(whatsappUrl, "_blank");
+      if (!whatsappWindow) {
+        window.location.assign(whatsappUrl);
+        return;
+      }
+
+      const savedToCrm = await saveCustomerRecord({
         name,
         phone,
         address,
@@ -616,8 +624,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         lastOrderTotal: subtotal
       });
 
-      window.open('https://wa.me/' + OWNER_WHATSAPP + '?text=' + encodeURIComponent(currentOrderText), '_blank');
-      showToast("Order opened in WhatsApp & saved to CRM!");
+      showToast(savedToCrm
+        ? "Order opened in WhatsApp & saved to CRM!"
+        : "WhatsApp opened, but the CRM save failed.");
     };
 
     window.copyOrderMessage = () => {
