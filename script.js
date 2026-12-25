@@ -1043,10 +1043,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
     function dispatchMarkupAction(eventName, event) {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      if (eventName === "click" && target.closest("[data-stop-propagation]")) return;
 
       const element = target.closest(`[data-${eventName}]`);
       if (!element) return;
+      if (eventName === "click") {
+        const stopPropagation = target.closest("[data-stop-propagation]");
+        if (stopPropagation && !stopPropagation.contains(element)) return;
+      }
 
       const actionName = element.dataset[eventName];
       const action = window[actionName];
